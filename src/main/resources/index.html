@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato Live · Delivery operations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212529;background:#f7f7f6;font:14px/1.45 'Segoe UI',system-ui,sans-serif;--line:#e6e5e2;--muted:#6f7279}button,input,select,a{font:inherit;color:inherit}button,a{cursor:pointer;font-weight:600;text-decoration:none}button{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a:hover{filter:brightness(.95);color:#dc332d}button:disabled{opacity:.5;cursor:wait}.red{background:#e63730;color:white!important;border-color:#e63730;box-shadow:0 2px 4px #cf20131c}.ico{width:19px;height:19px;vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1390px,94%);margin:auto}.row,nav,.brand,.tools,.between,.metric,.item,.pill,.tabs,.label{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.brand{font-size:23px;font-weight:850;letter-spacing:-1px;gap:6px}.brand b{color:#e63730}.brand svg{width:35px}.nav{min-height:72px}nav{gap:5px}nav button{border:none;color:#68696f;padding:10px 14px}nav .on,.tabs .on{background:#fff0ee;color:#d72f28}.tools a{font-size:13px}.avatar{background:#252629;color:white;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;font-weight:700;font-size:12px}
+main{padding:26px 0 55px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px;line-height:1.3}h2{font-size:18px;letter-spacing:-.45px}h3{font-size:15px}p,small,.muted{color:var(--muted)}p{margin-top:5px}small{font-size:12px}.panel,.metric{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 2px 4px #20202003;overflow:hidden}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 18px}.metric{padding:17px 20px;gap:15px}.metric strong{font-size:26px;line-height:1.2;display:block;letter-spacing:-.8px}.metric span{color:#63666d;font-size:13px;font-weight:500}.box{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;flex:none}.box svg{width:24px;height:24px}.split{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:18px}.pad{padding:20px}.head{padding:16px 20px;min-height:62px}.pill{border-radius:30px;padding:5px 10px;gap:6px;font-size:12px;font-weight:600;white-space:nowrap;background:#f3f4f5;color:#5a616c;width:fit-content}.green,.DELIVERED{color:#137b53;background:#e6f7ee}.PLACED,.ACCEPTED{color:#a4610a;background:#fff3da}.READY{color:#6551b4;background:#f1edff}.PICKED_UP{color:#1763ba;background:#e8f2ff}.dot{height:7px;width:7px;border-radius:50%;background:currentColor}.map{position:relative;overflow:hidden;background:#efede6;height:405px;isolation:isolate}.map>svg{height:100%;width:100%;display:block}.zoom{position:absolute;right:15px;bottom:16px;display:grid;box-shadow:0 2px 8px #25252518;border-radius:10px;overflow:hidden}.zoom button{border-radius:0;padding:4px;width:36px;height:36px;font-size:20px}.tag{position:absolute;left:16px;top:15px;background:white;border-radius:9px;box-shadow:0 2px 8px #29292918;padding:9px 12px;font-size:12px;font-weight:600}.legend{gap:20px;padding:14px 20px;font-size:12px;color:#686b71}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:50%}.list{max-height:410px;overflow:auto}.item{width:100%;text-align:left;justify-content:flex-start;border:none;border-top:1px solid #eeedeb;border-radius:0;padding:16px 18px;min-height:91px}.item.active{background:#fff6f4;box-shadow:inset 3px 0 #e63730}.food{display:grid;place-items:center;font-size:27px;background:#fff1da;border-radius:12px;width:49px;height:49px;flex:none}.grow{flex:1;min-width:0}.item small{display:block;font-weight:400;margin-top:4px}.end{text-align:right}.end .pill{margin-left:auto}.tabs{gap:4px;padding:0 14px 14px;overflow:auto}.tabs button{font-size:12px;padding:7px 11px;border:0;white-space:nowrap;background-color:#f6f6f5}.tabs button.on{background:#ffebe8}.detail{margin-top:18px}.track{display:flex;margin:23px 0 15px}.step{flex:1;text-align:center;position:relative;color:#92959b;font-size:12px}.step:before{content:'';position:absolute;top:11px;height:3px;left:-50%;right:50%;background:#ececeb}.step:first-child:before{display:none}.step b{display:grid;place-items:center;background:#efefee;width:25px;height:25px;margin:0 auto 7px;border-radius:50%;position:relative}.step.done{color:#222;font-weight:600}.done b,.done:before{background:#e63730;color:white}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.stack{display:grid;gap:14px}.line{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.empty{padding:30px;color:#74777e;text-align:center}.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.dish{padding:16px;text-align:left;justify-content:start}.dish.selected{border-color:#e63730;background:#fff6f5}.dish .food{width:64px;height:64px;font-size:35px}input,select,textarea{padding:11px 12px;border:1px solid #ddd;border-radius:9px;background:#fff;min-width:0;max-width:100%;font-size:14px}textarea{width:100%;min-height:130px;font-family:monospace}dialog{width:min(550px,94%);border:0;border-radius:19px;padding:23px;box-shadow:0 20px 70px #14182130}dialog::backdrop{background:#14182160}.answer{padding:13px;background:#f5f6f7;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202427;color:white;border-radius:12px;padding:13px 20px;z-index:10;max-width:92vw}#toast:empty{display:none}.tiny{font-size:12px;padding:7px 10px}.sub{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:#8a8c91}.pin{filter:drop-shadow(0 3px 3px #34383138)}.route{animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-40}}.tag .ico{width:15px}.wide{width:100%}.top{margin-bottom:20px}footer{margin:18px 0;color:#888;font-size:12px}.search{width:100%;margin-bottom:12px}.badge{display:inline-block;background:#f1f2f3;font-size:12px;padding:2px 7px;border-radius:8px;margin-left:5px}.right{margin-left:auto}
+@media(max-width:1000px){.nav{flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;padding-bottom:10px;overflow:auto}nav button{flex:1}.split{grid-template-columns:1fr}.map{height:360px}.metrics{gap:9px}.metric{padding:12px;gap:9px}.metric .box{width:34px;height:34px}.metric .ico{width:20px}.metric span{font-size:12px}}
+@media(max-width:640px){.wrap{width:94%}.metrics{grid-template-columns:1fr 1fr;margin:14px 0}.metric strong{font-size:22px}main{padding-top:17px}.tools{gap:10px}.avatar,nav .ico,.hide{display:none}nav button{font-size:12px;padding:9px 7px}.brand{font-size:20px}.brand svg{width:29px}h1{font-size:23px}.title{flex-wrap:wrap}.title p{font-size:12px}.title button{font-size:13px}.head,.pad{padding:14px}.map{height:295px}.legend{gap:12px;font-size:11px;padding:12px}.menu{grid-template-columns:1fr}.item{padding:12px;gap:9px;font-size:13px}.step{font-size:10px}.detail .between{flex-wrap:wrap}.tools a{font-size:12px}.row{gap:8px}.wraprow{flex-wrap:wrap}.pill{font-size:11px}.tools button{padding:6px}.metric{gap:8px}}
+</style></head><body><header><div class="wrap between nav"><a class="brand" href="#operations"><svg viewBox="0 0 44 44"><path fill="#ed3930" d="M22 11C5 4-5 28 12 39c7 4 21 3 27-8 7-16-8-25-17-20"/><path fill="#248c53" d="M21 11Q15 4 8 7l8 6-6 4 11-2 6 6-1-7 10-1-10-4 3-7q-7 1-8 9"/><path d="M9 22q-1 5 2 8" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tomato<b>Live</b></a><nav id="nav"></nav><div class="tools"><a href="/docs" target="_blank">API docs ↗</a><button class="tiny" onclick="explore()">API tester</button><div class="avatar">TL</div></div></div></header><main class="wrap" id="app"></main><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), app=$('app'), modal=$('modal')
+const icons={grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',bag:'M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4',shop:'M4 11v10h16V11 M3 4h18l1 6q-2 4-5 0-5 4-9 0-4 4-6 0z M10 21v-6h4v6',bike:'M8 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 17l5-9 4 9H5M14 17l4-8M14 5h3l2 12M7 8h5',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l4 4 6-8',pin:'M20 10Q20 15 12 22 4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',home:'M2 11 12 3 22 11M5 9v12h14V9M10 21v-7h4v7',chat:'M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 1-2M8 10h8M8 14h5'}
+const icon=n=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>'
+const pages=['Operations','Customer','Restaurant','Rider'],stages=['PLACED','ACCEPTED','READY','PICKED_UP','DELIVERED'],labels={PLACED:'Placed',ACCEPTED:'Preparing',READY:'Ready',PICKED_UP:'In transit',DELIVERED:'Delivered',CANCELLED:'Cancelled'}
+const menu=[['🍕','Oven Story','Margherita pizza',299,220,215],['🍔','Burger House','Smoky veg burger',189,480,110],['🍜','Noodle Bar','Chilli garlic noodles',239,608,295],['🥗','Green Bowl','Avocado crunch bowl',269,325,325],['🍛','Spice Route','Hyderabadi biryani',349,130,120],['🥞','Dosa Corner','Masala dosa',149,490,250]]
+const homes=[['Indiranagar',645,150],['Koramangala',460,345],['Richmond Town',125,255],['Ulsoor',360,80]]
+const names=['Aarav','Meera','Rohan','Isha'],starts=[[235,199],[500,99],[580,290],[310,320]]
+const coord=([x,y])=>({lat:12.99-y*.00009,lng:77.58+x*.00009}),xy=p=>[(p.lng-77.58)/.00009,(12.99-p.lat)/.00009]
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const preview=()=>({orders:[3,1,2,0].map((v,i)=>({id:'preview'+i,m:i,h:i,q:1,total:menu[i][3]*100,status:stages[v],paid:true,rider_id:i===0?'preview':null,eta_minutes:[12,22,15,27][i],created:Date.now()})),pos:[[405,195],...starts.slice(1)],riders:names.map((n,i)=>({id:i?'p'+i:'preview'})),offers:[]})
+let state=JSON.parse(sessionStorage.getItem('tomato')||'null')||preview(),sel=0,filter='All',zoom=1,page=0,dish=0,qty=1,address=0,ri=0,busy=false,stream,notice,working=false,connected=false,epoch=0
+const live=()=>!!state.key, order=()=>state.orders[sel],active=o=>!['DELIVERED','CANCELLED'].includes(o.status),rid=o=>state.riders.findIndex(a=>a.id===o.rider_id),short=o=>'#TM-'+(live()?o.id.slice(0,5).toUpperCase():4821-state.orders.indexOf(o)),price=o=>'₹'+o.total/100
+function save(){if(live())sessionStorage.setItem('tomato',JSON.stringify(state))}
+function toast(s){$('toast').textContent=s;clearTimeout(notice);notice=setTimeout(()=>$('toast').textContent='',4200)}
+function go(n){if(n===3&&order()&&rid(order())>=0)ri=rid(order());location.hash=pages[n].toLowerCase();page=n;filter='All';draw()}
+function syncPage(){page=Math.max(0,pages.findIndex(n=>n.toLowerCase()===location.hash.slice(1)));draw()}
+window.onhashchange=syncPage
+function btn(s,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+s+'</button>'}
+function badge(o){return '<span class="pill '+o.status+'">'+labels[o.status]+'</span>'}
+function time(o){return o.eta_minutes?o.eta_minutes+' min':'—'}
+function choice(i){sel=i;zoom=1;draw();watch()}
+function popup(title,html){modal.innerHTML='<div class="between top"><h2>'+title+'</h2>'+btn('✕','modal.close()','tiny')+'</div>'+html;modal.showModal()}
+function fail(e){toast(e.message||e)}
+async function run(fn){if(busy)return;busy=true;app.inert=true;try{await fn()}catch(e){fail(e)}finally{busy=false;app.inert=false;save();draw()}}
+async function request(path,actor,data,headers={}){
+ const res=await fetch(path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json',...(live()?{'X-Tomato-Demo':state.key}:{}),...(actor?{Authorization:'Bearer '+actor.token}:{}),...headers},body:typeof data==='string'?data:JSON.stringify(data),signal:AbortSignal.timeout(65000)})
+ const v=await res.json();if(!res.ok)throw Error(v.error?.message||'Request failed');return v
+}
+const api=(path,...args)=>request('/api/'+path,...args)
+async function ping(i,p){const a=state.riders[i];await api('riders/'+a.id+'/location',a,coord(p));state.pos[i]=p}
+function merge(o){const item=state.orders.find(x=>x.id===o.id);if(item&&o.changed>=item.changed)Object.assign(item,o);save()}
+async function create(m,h,q,key){
+ const item=menu[m],o=await api('orders',state.customer,{restaurant_id:state.shops[m].id,delivery_location:coord(homes[h].slice(1)),items:[{name:item[2],price:item[3]*100,quantity:q}]},{'Idempotency-Key':key})
+ const saved={...o,m,h,q};state.orders.unshift(saved);save();return saved
+}
+async function pay(o){await request('/demo/pay',state.customer,o.id);merge(await api('orders/'+o.id,state.customer))}
+async function transition(o,status){let who=['ACCEPTED','READY'].includes(status)?state.shops[o.m]:status==='CANCELLED'?state.customer:state.riders[rid(o)];merge(await api('orders/'+o.id+'/status',who,{status}))}
+async function offers(){
+ const groups=await Promise.all(state.riders.map(async(a,i)=>(await api('riders/'+a.id+'/offers',a)).offers.map(f=>({...f,i}))))
+ state.offers=groups.flat()
+}
+async function accept(f){const a=state.riders[f.i];merge(await api('riders/'+a.id+'/offers/'+f.offer_id+'/accept',a,{}));await offers()}
+async function start(seed=true){
+ if(live())return
+ toast('Starting your Java workspace…')
+ const {key}=await request('/demo/session',null,{}, {'X-Tomato-Demo':'start'})
+ state={key,orders:[],pos:structuredClone(starts),riders:[],shops:[],offers:[]}
+ try{
+ const groups=await Promise.all(menu.map((m,i)=>api('eval/actors',null,{riders:i?0:4,restaurants:1,customers:i?0:1,near:coord(m.slice(4)),rider_capacity:2})))
+ state.customer=groups[0].customers[0];state.riders=groups[0].riders;state.shops=groups.map(g=>g.restaurants[0])
+ await Promise.all(starts.map((p,i)=>ping(i,p)))
+ if(seed){
+ for(let i=3;i>=0;i--){const o=await create(i,i,1,crypto.randomUUID());await pay(o);if(i!==3)await transition(o,'ACCEPTED');if(i===0||i===2)await transition(o,'READY')}
+ for(let i=0;i<12;i++){
+   await offers()
+   if(state.offers.some(f=>f.order_id===orderAt(0)?.id))break
+   await new Promise(resolve=>setTimeout(resolve,150))
+ }
+ const f=state.offers.find(f=>f.order_id===orderAt(0)?.id)
+ if(f){await accept(f);await transition(orderAt(0),'PICKED_UP');orderAt(0).moving=true;await ping(f.i,nextPos(f.i))}
+ }
+ sel=0;save();watch();toast('Workspace ready · demo payments only')
+ }catch(e){reset();throw e}
+}
+const orderAt=i=>state.orders[i]
+function reset(){epoch++;stream?.abort();if(live())request('/demo/end',null,{}).catch(()=>{});sessionStorage.removeItem('tomato');state=preview();sel=ri=0;filter='All';zoom=1;modal.close();draw()}
+function watch(){
+ stream?.abort();connected=false
+ if(!live()||!order())return
+ const ctrl=stream=new AbortController(),o=order()
+ async function listen(){
+ try{
+ const res=await fetch('/api/orders/'+o.id+'/track',{headers:{Authorization:'Bearer '+state.customer.token,'X-Tomato-Demo':state.key},signal:ctrl.signal})
+ if(!res.ok){if(res.status===410||res.status===401||res.status===404){toast('Session expired. Reset to start again.');return}throw Error()}
+ const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buffer=''
+ while(!ctrl.signal.aborted){let {value,done}=await reader.read();if(done)break;buffer+=value;let blocks=buffer.split('\n\n');buffer=blocks.pop();for(let block of blocks){if(block.startsWith('data: ')){connected=true;merge(JSON.parse(block.slice(6)));if(!busy)refresh()}}}
+ }catch{}if(!ctrl.signal.aborted){connected=false;setTimeout(listen,2500)}
+ }listen()
+}
+
+function point(o){return o.rider_location?xy(o.rider_location):state.pos[rid(o)]}
+function route(o){let a=menu[o.m].slice(4),b=homes[o.h].slice(1);return [a,[a[0]+(b[0]-a[0])*.34,a[1]],[a[0]+(b[0]-a[0])*.68,b[1]],b]}
+function moveTo(p,b,d){let l=Math.hypot(b[0]-p[0],b[1]-p[1]);return !l||l<d?b:p.map((v,k)=>v+(b[k]-v)*d/l)}
+function nextPos(i){
+ let o=state.orders.find(x=>rid(x)===i&&x.moving&&active(x))
+ if(!o)return state.pos[i]
+ let p=state.pos[i],pts=route(o),target=o.status==='READY'?0:(o.leg||1)
+ if(Math.hypot(p[0]-pts[target][0],p[1]-pts[target][1])<1){if(target===0||target===3){o.moving=false;return p}target++;o.leg=target}
+ return moveTo(p,pts[target],32)
+}
+async function poll(){
+ if(working||busy||!live()||!state.customer)return
+ working=true;let room=state
+ try{await Promise.all(state.riders.map((a,i)=>ping(i,nextPos(i))));if(state!==room)return;await offers();save();refresh()}
+ catch(e){if(state===room)toast(e.message)}finally{working=false}
+}
+setInterval(poll,5000)
+function roads(){
+ let s='',rand=41;function random(){rand=rand*16807%2147483647;return rand/2147483647}
+ for(let j=-1;j<5;j++)for(let i=-1;i<6;i++){
+ let x=i*158,y=j*120
+ s+='<g transform="translate('+x+' '+y+') rotate('+(random()*35-20)+' 79 60)">'
+ for(let a=0;a<6;a++)for(let b=0;b<4;b++){
+ let c=random()
+ s+='<rect x="'+(a*26)+'" y="'+(b*29)+'" width="22" height="25" rx="2" fill="'+(c<.055?'#cde5bf':c<.3?'#ebe8e1':'#e4e2db')+'"/>'
+ }s+='</g>'}
+ return s
+}
+const blocks=roads()
+const streets=['M-30 82L173 117 235 215 525 215 645 150 850 130','M80 -30L138 115 117 253 210 445','M290 -20L275 88 324 196 310 298 362 460','M-30 340L202 292 346 315 460 345 682 310 840 345','M500 -10L480 110 525 215 460 345 475 420','M680 -20L645 150 700 233 682 310 610 450','M-10 231L117 253 235 215','M140 116L275 88 480 110 670 43','M350 430L531 305 591 185 586 -10','M-20 373L185 352 245 240 234 -10','M720 450L735 210 815 72']
+function marker(p,type,color,label='',r=17){
+ if(!p)return ''
+ return '<g class="pin" transform="translate('+p+')">'+(label?'<rect x="-40" y="-52" width="80" height="25" rx="8" fill="#24282c"/><text y="-35" text-anchor="middle" font-size="13" font-weight="600" fill="white">'+label+'</text>':'')+'<circle r="'+r+'" fill="'+color+'" stroke="white" stroke-width="3"/><g transform="translate(-10 -10) scale(.84)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[type]+'"/></g></g>'
+}
+function map(o){
+ let pts=route(o),p=point(o),i=rid(o),center=p||pts[1],w=800/zoom,h=400/zoom
+ let view=[Math.max(0,Math.min(800-w,center[0]-w/2)),Math.max(0,Math.min(400-h,center[1]-h/2)),w,h]
+ let line=pts.join(' '),path='<polyline points="'+line+'" stroke-linejoin="round" stroke-linecap="round" fill="none" '
+ let layout=streets.map((d,k)=>'<path d="'+d+'" stroke="#d8d6cd" stroke-width="13"/><path d="'+d+'" stroke="'+(k===0||k===3?'#fff5d9':'#fff')+'" stroke-width="10"/>').join('')
+ return '<div class="map"><svg role="img" aria-label="Simulated delivery route from '+menu[o.m][1]+' to '+homes[o.h][0]+'" viewBox="'+view.join(' ')+'" preserveAspectRatio="none"><rect width="800" height="400" fill="#fbfaf7"/>'+blocks+'<path fill="#b7dfb4" d="M8 6L110 23 125 92 35 79ZM367 255L428 246 449 307 371 300ZM710 10L780 4 751 68 692 90ZM83 283L116 278 135 303 105 311Z"/><path fill="#a7d7ed" d="M347 -5Q312 44 352 84T378 142Q423 116 388 69T398 -10ZM730 397Q714 348 745 279T813 193L812 244Q758 300 773 410Z"/><g fill="none" stroke-linejoin="round">'+layout+'</g><g fill="#878781" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1">'+[[139,170,'ASHOK NAGAR'],[357,55,'ULSOOR'],[678,110,'INDIRANAGAR'],[174,318,'RICHMOND TOWN'],[561,273,'DOMLUR'],[458,380,'KORAMANGALA'],[366,155,'MG ROAD']].map(([x,y,s])=>'<text x="'+x+'" y="'+y+'">'+s+'</text>').join('')+'</g>'+path+'stroke="white" stroke-width="10"/>'+path+'stroke="#e73730" stroke-width="6"/>'+path+'stroke="#fc958a" stroke-width="3" stroke-dasharray="5 35" class="route"/>'+state.pos.map((a,k)=>k===i||Math.hypot(a[0]-pts[0][0],a[1]-pts[0][1])<30?'':marker(a,'bike','#343b43','',14)).join('')+marker(pts[0],'shop','#e63730','',20)+marker(pts[3],'home','#20252b','',20)+(p&&active(o)?marker(p,'bike','#159668',time(o),21):'')+'</svg><span class="tag">'+icon('pin')+' Bengaluru · Demo map</span><div class="zoom">'+btn('+','magnify(1)')+btn('−','magnify(-1)')+btn('⌖','magnify(0)')+'</div></div>'
+}
+function magnify(d){zoom=d?Math.min(2.5,Math.max(1,zoom+d*.5)):1;refresh()}
+function mapPanel(o){return '<section class="panel"><div class="head between"><h2>Delivery map</h2><span class="pill '+(connected?'green':'')+'"><i class="dot"></i>'+(live()?connected?'Live tracking':'Connecting':'Preview')+'</span></div>'+map(o)+'<div class="row legend">'+['Restaurant','Customer','Assigned rider','Other riders'].map((x,i)=>'<span><i style="background:'+['#e63730','#20252b','#159668','#5c646f'][i]+'"></i>'+x+'</span>').join('')+'</div></section>'}
+function metrics(){
+ let a=state.orders.filter(active),times=a.filter(o=>o.eta_minutes),avg=times.length?Math.round(times.reduce((n,o)=>n+o.eta_minutes,0)/times.length)+' min':'—'
+ let free=state.pos.filter((p,i)=>a.filter(o=>rid(o)===i).length+state.offers.filter(f=>f.i===i).length<2).length
+ return '<div class="metrics">'+[['bag','Active orders',a.length,'#ffede9','#df3b31'],['bike','Available riders',free+' / '+state.pos.length,'#e5f7ef','#148260'],['time','Average ETA',avg,'#fff4dd','#bf790e'],['check','Delivered',state.orders.filter(o=>o.status==='DELIVERED').length,'#edeefd','#6158c6']].map(([ic,t,n,b,c])=>'<div class="metric"><div class="box" style="background:'+b+';color:'+c+'">'+icon(ic)+'</div><div><span>'+t+'</span><strong>'+n+'</strong></div></div>').join('')+'</div>'
+}
+function item(o,i){
+ let m=menu[o.m]
+ return '<button class="item '+(i===sel?'active':'')+'" onclick="choice('+i+')"><span class="food" style="background:'+['#fff1d8','#ffe7df','#f8eada','#e7f6dc','#ffefe2','#fbf4e1'][o.m]+'">'+m[0]+'</span><span class="grow">'+m[1]+'<small>'+short(o)+' · '+homes[o.h][0]+'</small></span><span class="end">'+badge(o)+'<small>'+(active(o)&&o.eta_minutes?'ETA '+time(o):price(o))+'</small></span></button>'
+}
+function queue(){
+ return '<section class="panel"><div class="head between"><h2>Orders <span class="badge">'+state.orders.length+'</span></h2>'+btn('+ New order','go(1)','tiny')+'</div><div class="tabs">'+['All','Active','Delivered','Cancelled'].map(k=>btn(k,"filter=\x27"+k+"\x27;refresh()",filter===k?'on':'')).join('')+'</div><div class="list">'+(state.orders.map((o,i)=>filter==='All'||filter==='Active'&&active(o)||labels[o.status]===filter?item(o,i):'').join('')||'<div class="empty">No orders in this view.</div>')+'</div></section>'
+}
+function actions(o){
+ if(!live())return btn('Start live demo','run(()=>start())','red')
+ if(!active(o))return btn('Order again','dish='+o.m+';go(1)')
+ let a='',s=o.status
+ if(page===0||page===1){
+ if(!o.paid)a+=btn('Pay '+price(o),'run(()=>pay(order()))','red')
+ if(s!=='PICKED_UP')a+=btn('Cancel order',"change('CANCELLED')")
+ }
+ if(page===0||page===2){
+ if(s==='PLACED'&&o.paid)a+=btn('Accept order',"change('ACCEPTED')",'red')
+ if(s==='ACCEPTED')a+=btn('Mark ready',"change('READY')",'red')
+ }
+ if(page===0||page===3){
+ let f=state.offers.find(f=>f.order_id===o.id)
+ if(s==='READY'&&!o.rider_id)a+=f?btn('Accept as '+names[f.i],"take('"+f.offer_id+"')",'red'):'<small>Waiting for a rider offer…</small>'
+ if(s==='READY'&&o.rider_id)a+=btn('Pick up',"change('PICKED_UP')",'red')
+ if(s==='PICKED_UP')a+=btn('Deliver',"change('DELIVERED')",'red')
+ if(o.rider_id)a+=btn(o.moving?'Pause ride':'Simulate ride','ride()')
+ }
+ return a||'<small>'+(!o.paid?'Waiting for payment':s==='PLACED'||s==='ACCEPTED'?'Waiting for the restaurant':'Waiting for the rider')+'</small>'
+}
+function take(id){run(async()=>{const f=state.offers.find(x=>x.offer_id===id);if(!f)throw Error('Offer expired');await accept(f)})}
+function ride(){const o=order();o.moving=!o.moving;save();draw();poll()}
+function change(s){run(async()=>{const o=order();await transition(o,s);o.moving=false;if(s==='READY')await new Promise(r=>setTimeout(r,200));await offers();toast(labels[s]+' · '+short(o))})}
+function detail(o){
+ let m=menu[o.m],i=rid(o),n=stages.indexOf(o.status)
+ return '<section class="panel pad detail"><div class="between"><div><h2>'+short(o)+' · '+m[1]+'</h2><p>'+o.q+' × '+m[2]+' · '+price(o)+' · '+(o.paid?'Paid':'Payment pending')+'</p></div><div class="row">'+(i>=0?'<b>'+icon('bike')+' '+names[i]+'</b>':'')+badge(o)+btn(icon('chat')+' Support','support()','tiny')+'</div></div>'+(n>=0?'<div class="track">'+stages.map((s,j)=>'<div class="step '+(j<=n?'done':'')+'"><b>'+(j<=n?'✓':j+1)+'</b>'+['Placed','Accepted','Ready','Picked up','Delivered'][j]+'</div>').join('')+'</div>':'')+'<div class="between line"><div>'+icon('pin')+' '+homes[o.h][0]+' · ETA '+time(o)+(o.delay_reason?'<small> · '+o.delay_reason.toLowerCase().replaceAll('_',' ')+'</small>':'')+'</div><div class="actions">'+actions(o)+'</div></div></section>'
+}
+function customer(){
+ return '<section class="panel pad"><div class="between top"><h2>Order food</h2><small>Demo menu · Bengaluru</small></div><div class="menu">'+menu.map((m,i)=>btn('<span class="food">'+m[0]+'</span><span>'+m[2]+'<small style="display:block">'+m[1]+' · ₹'+m[3]+'</small></span>','dish='+i+';draw()','dish '+(i===dish?'selected':''))).join('')+'</div><div class="between line wraprow"><label>Deliver to <select onchange="address=+this.value">'+homes.map(([n],i)=>'<option value="'+i+'" '+(address===i?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div class="row">'+btn('−','qty=Math.max(1,qty-1);draw()','tiny')+qty+btn('+','qty=Math.min(20,qty+1);draw()','tiny')+'</div>'+btn('Place & pay ₹'+qty*menu[dish][3],'checkout()','red')+'</div><p>Mock payment only. No real money is charged.</p></section>'
+}
+function checkout(){run(async()=>{if(!live())await start(false);const o=await create(dish,address,qty,crypto.randomUUID());sel=0;filter='All';watch();await pay(o);qty=1;toast('Paid · Open Restaurant to accept your order')})}
+function kitchen(){
+ return '<section class="panel pad"><h2>Kitchen tickets</h2><p>Accept paid orders, then mark them ready for dispatch.</p>'+(state.orders.map((o,i)=>active(o)&&o.status!=='PICKED_UP'?'<div class="between line wraprow"><div><b>'+menu[o.m][0]+' '+menu[o.m][1]+' · '+short(o)+'</b><p>'+o.q+' × '+menu[o.m][2]+'</p></div>'+badge(o)+(live()&&o.paid&&o.status!=='READY'?btn(o.status==='PLACED'?'Accept':'Mark ready','choice('+i+');change(\x27'+(o.status==='PLACED'?'ACCEPTED':'READY')+'\x27)','red'):btn('View','choice('+i+')'))+'</div>':'').join('')||'<p class="empty">Kitchen clear</p>')+'</section>'
+}
+function rider(){
+ let f=state.offers.filter(x=>x.i===ri),jobs=state.orders.filter(o=>rid(o)===ri&&active(o)),p=coord(state.pos[ri])
+ return '<section class="panel pad"><div class="between top"><h2>Rider shift</h2><small>Capacity '+jobs.length+' / 2</small></div><div class="tabs">'+names.map((n,i)=>btn(n+(state.offers.some(x=>x.i===i)?' •':''),'ri='+i+';draw()',i===ri?'on':'')).join('')+'</div><p>'+icon('pin')+' '+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+' · '+(live()?'5 s location pings':'Preview')+'</p><h3 class="line">Offers</h3>'+(f.map(x=>{let o=state.orders.find(v=>v.id===x.order_id);return '<div class="between line"><b>'+menu[o.m][1]+' · '+short(o)+'</b><small>'+Math.max(0,Math.ceil((x.expires-Date.now())/1000))+' s left</small>'+btn('Accept',"choice("+state.orders.indexOf(o)+");take('"+x.offer_id+"')",'red')+'</div>'}).join('')||'<p>No pending offers for '+names[ri]+'.</p>')+'<h3 class="line">Current deliveries</h3>'+(jobs.map(o=>item(o,state.orders.indexOf(o))).join('')||'<p>No active deliveries.</p>')+'<div class="actions line">'+btn('Update location','locationForm()')+'</div></section>'
+}
+function locationForm(){
+ if(!live())return toast('Start the demo to send locations.')
+ const p=coord(state.pos[ri])
+ popup('Location · '+names[ri],'<form class="stack" onsubmit="event.preventDefault();positionUpdate()"><label>Latitude <input id="lat" required type="number" step="any" min="-90" max="90" value="'+p.lat+'"></label><label>Longitude <input id="lng" required type="number" step="any" min="-180" max="180" value="'+p.lng+'"></label><button class="red">Send location</button></form>')
+}
+function positionUpdate(){const p=xy({lat:+$('lat').value,lng:+$('lng').value});modal.close();run(()=>ping(ri,p))}
+
+function support(){
+ if(!live())return run(async()=>{await start();support()})
+ const o=order()
+ popup('Order support · '+short(o),'<div class="stack"><p>Ask about this order’s status, rider or delay.</p><div class="actions">'+btn('Where is my order?','ask(this.textContent)','tiny')+btn('Why is it late?','ask(this.textContent)','tiny')+'</div><div id="chat" class="stack" style="max-height:38vh;overflow:auto" aria-live="polite"></div><form class="row" onsubmit="event.preventDefault();ask($(\x27question\x27).value)"><input id="question" class="grow" required maxlength="500" placeholder="Ask about your order"><button class="red">Send</button></form></div>')
+}
+async function ask(question){
+ let log=$('chat'),o=order(),item=document.createElement('div');item.className='answer';log.append(item);$('question').value='';item.textContent=question+'\nChecking your order…'
+ try{let data=await api('support/ask',state.customer,{order_id:o.id,question});item.textContent=question+'\n'+data.answer+'\n\n'+data.tool+' · '+data.delay_reason}catch(e){item.textContent=e.message}
+ log.scrollTop=log.scrollHeight
+}
+function explore(){
+ popup('API tester','<div class="stack"><p>Requests use this session’s role tokens. Mutations affect the demo. <a href="/docs" target="_blank">See all endpoints ↗</a></p><select id="endpoint" onchange="example()"></select><code id="path" style="overflow-wrap:anywhere"></code><textarea id="payload" aria-label="JSON body"></textarea><button class="red" onclick="sendExample()">Send request</button><pre id="response" class="answer" style="max-height:30vh;overflow:auto"></pre></div>')
+ $('endpoint').innerHTML=['Health','Get selected order','Ask support','Rider offers','Rider location','Change order status','Create order','OpenAPI'].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');example()
+}
+function testCase(n){
+ const o=order(),r=state.riders[ri],x='orders/'+o.id,s=state.shops?.[o.m],a=state.riders[rid(o)]
+ return [['/health'],['/api/'+x,state.customer],['/api/support/ask',state.customer,{order_id:o.id,question:'Where is my order?'}],['/api/riders/'+r.id+'/offers',r],['/api/riders/'+r.id+'/location',r,coord(state.pos[ri])],['/api/'+x+'/status',a||s,{status:stages[stages.indexOf(o.status)+1]||'DELIVERED'}],['/api/orders',state.customer,{restaurant_id:s?.id,total:menu[o.m][3]*100,delivery_location:coord(homes[o.h].slice(1))}],['/openapi.json']][n]
+}
+function example(){
+ let n=+$('endpoint').value,p=$('payload');$('response').textContent=''
+ if(!live()&&n>0&&n<7){$('path').textContent='Start the demo to test authenticated endpoints.';p.hidden=true;return}
+ const [path,u,b]=testCase(n);$('path').textContent=(b?'POST ':'GET ')+path;p.hidden=!b;p.value=b?JSON.stringify(b,null,2):''
+}
+async function sendExample(){
+ let n=+$('endpoint').value,out=$('response')
+ if(!live()&&n>0&&n<7){modal.close();return run(async()=>{await start();explore();$('endpoint').value=n;example()})}
+ try{
+ const [path,u,b]=testCase(n),data=b?JSON.parse($('payload').value):undefined
+ let result=await request(path,u,data,{'Idempotency-Key':crypto.randomUUID()})
+ if(n===6){state.orders.unshift({...result,m:Math.max(0,state.shops.findIndex(a=>a.id===result.restaurant_id)),h:order().h,q:1});sel=0;watch()}
+ if(n===5||n===1)merge(result)
+ if(n===4)state.pos[ri]=xy(data)
+ save();refresh();out.textContent=JSON.stringify(result,null,2)
+ }catch(e){out.textContent=e.message}
+}
+function refresh(){
+ if(!order()||!$('content'))return
+ if(document.activeElement?.tagName==='SELECT'&&app.contains(document.activeElement))return
+ let old=document.querySelector('.list')?.scrollTop||0
+ $('content').innerHTML=(page===0?metrics():'')+'<div class="split">'+[()=>mapPanel(order()),customer,kitchen,rider][page]()+queue()+'</div>'+detail(order())+(page?'<div class="detail">'+mapPanel(order())+'</div>':'')
+ document.querySelector('.list').scrollTop=old
+}
+function draw(){
+ $('nav').innerHTML=pages.map((n,i)=>btn(icon(['grid','bag','shop','bike'][i])+n,'go('+i+')',i===page?'on':'')).join('')
+ app.innerHTML='<div class="between title '+(page?'top':'')+'"><div><h1>'+['Dispatch overview','Customer orders','Restaurant dashboard','Rider dashboard'][page]+'</h1><p>'+(live()?'Isolated demo · Java backend · Bengaluru':'Sample workspace · Start a demo to run real API requests')+'</p></div><div class="actions">'+(live()?btn('Reset demo','confirmReset()'):btn('▶ &nbsp; Start live demo','run(()=>start())','red'))+(page===0?btn('+ New order','go(1)',live()?'red':'hide'):'')+'</div></div><div id="content"></div><footer class="between"><span>Tomato Live · Simulated routes and payments</span><a href="/openapi.json" target="_blank">OpenAPI JSON ↗</a></footer>'
+ refresh()
+}
+function confirmReset(){popup('Reset this demo?','<p>Clears this temporary workspace and its orders.</p><div class="actions line">'+btn('Keep workspace','modal.close()')+btn('Reset demo','reset()','red')+'</div>')}
+syncPage();watch();if(live())poll()
+</script></body></html>
+
+
