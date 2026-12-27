@@ -1,0 +1,147 @@
+<title>Tomato Live API</title><style>body{max-width:850px;margin:5% auto;font:16px system-ui;color:#192337}article{border-top:1px solid #ddd;padding:18px 0}b,a{color:#b82d18}pre{background:#f5f7fa;padding:16px;overflow:auto}</style><h1>Tomato Live API</h1><p>Bearer JWT &middot; <a href="/openapi.json">OpenAPI 3.0 JSON</a></p><article><b>POST</b> <code>/api/eval/actors</code><p>Seed test accounts</p><details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "riders": {
+      "type": "integer"
+    },
+    "restaurants": {
+      "type": "integer"
+    },
+    "customers": {
+      "type": "integer"
+    },
+    "near": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ]
+    },
+    "rider_capacity": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "riders",
+    "restaurants",
+    "customers",
+    "near",
+    "rider_capacity"
+  ]
+}</pre></details></article><article><b>POST</b> <code>/api/orders</code><p>Customer creates order</p>header Idempotency-Key<details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "restaurant_id": {
+      "type": "string"
+    },
+    "total": {
+      "type": "number"
+    },
+    "delivery_location": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "lat",
+        "lng"
+      ]
+    }
+  },
+  "required": [
+    "restaurant_id",
+    "total",
+    "delivery_location"
+  ]
+}</pre></details></article><article><b>GET</b> <code>/api/orders/{id}</code><p>Get order</p>path id</article><article><b>GET</b> <code>/api/orders/{id}/track</code><p>Stream order</p>path id</article><article><b>POST</b> <code>/api/orders/{id}/status</code><p>Change status</p>path id<details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACCEPTED",
+        "READY",
+        "PICKED_UP",
+        "DELIVERED",
+        "CANCELLED"
+      ]
+    }
+  },
+  "required": [
+    "status"
+  ]
+}</pre></details></article><article><b>POST</b> <code>/api/riders/{id}/location</code><p>Report position</p>path id<details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "lat": {
+      "type": "number"
+    },
+    "lng": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "lat",
+    "lng"
+  ]
+}</pre></details></article><article><b>GET</b> <code>/api/riders/{id}/offers</code><p>List pending offers</p>path id</article><article><b>POST</b> <code>/api/riders/{id}/offers/{offerId}/accept</code><p>Accept offer</p>path id, path offerId</article><article><b>POST</b> <code>/api/payments/webhook</code><p>Record payment</p>header X-Signature<details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "payment.succeeded"
+      ]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "order_id",
+        "amount"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "data"
+  ]
+}</pre></details></article><article><b>POST</b> <code>/api/support/ask</code><p>Ask about an order</p><details><summary>Request schema</summary><pre>{
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "order_id",
+    "question"
+  ]
+}</pre></details></article>
